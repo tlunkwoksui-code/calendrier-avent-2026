@@ -1,5 +1,5 @@
 // Calendrier de l'Avent 2026 — fonctionnement hors ligne
-const VERSION='avent2026-v1';
+const VERSION='avent2026-v2';
 const FICHIERS=['./','index.html','papier.jpg','manifest.webmanifest','icone-192.png','icone-512.png','icone-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FICHIERS)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==VERSION).map(n=>caches.delete(n)))));self.clients.claim()});
